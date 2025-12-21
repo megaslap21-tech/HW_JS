@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Document</title>
+</head>
+
+<body>
+
+<h2>Тест по JavaScript</h2>
+
+<p id="question"></p>
+
+<label><input type="checkbox" id="a1"> Для создания самостоятельной исполняемой программы</label><br>
+<label><input type="checkbox" id="a2"> Для обработки событий на web-странице</label><br>
+<label><input type="checkbox" id="a3"> Для добавления динамики и интерактива</label><br>
+<label><input type="checkbox" id="a4"> Все варианты верны</label><br><br>
+
+<button id="next">Ответить</button>
+
+<p id="counter"></p>
+
+<script>
+let currentQuestion = 1;
+let score = 0;
+let totalQuestions = 12;
+
+const questionText = "Для чего можно использовать JavaScript?";
+
+document.getElementById("question").textContent =
+    "Вопрос " + currentQuestion + " из " + totalQuestions + ": " + questionText;
+
+document.getElementById("counter").textContent =
+    "Осталось вопросов: " + (totalQuestions - currentQuestion + 1);
+
+document.getElementById("next").addEventListener("click", function () {
+
+    if (document.getElementById("a4").checked) {
+        score++;
+    }
+
+    document.getElementById("a1").checked = false;
+    document.getElementById("a2").checked = false;
+    document.getElementById("a3").checked = false;
+    document.getElementById("a4").checked = false;
+
+    currentQuestion++;
+
+    if (currentQuestion > totalQuestions) {
+        let name = prompt("Введите имя");
+
+        let resultWindow = window.open("", "", "width=400,height=250");
+
+        resultWindow.document.write(`
+            <h2>Результат теста</h2>
+            <p>Поздравляем, ${name}!</p>
+            <p>Тест сдан на ${score} баллов.</p>
+        `);
+
+        return;
+    }
+
+    document.getElementById("question").textContent =
+        "Вопрос " + currentQuestion + " из " + totalQuestions + ": " + questionText;
+
+    document.getElementById("counter").textContent =
+        "Осталось вопросов: " + (totalQuestions - currentQuestion + 1);
+});
+</script>
+
+</body>
+</html>
